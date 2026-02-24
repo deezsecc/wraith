@@ -50,41 +50,32 @@ Aggregates findings across all modules into a prioritized `CRITICAL → HIGH →
 
 ## Installation
 
-```bash
+```
 git clone https://github.com/yourhandle/wraith
 cd wraith
 pip install -r requirements.txt
 ```
-
-**requirements.txt**
-```
-rich
-requests
-dnspython
-mmh3
-```
-
 > `dig` must be available in your PATH (standard on Linux/macOS, install `dnsutils` on Debian/Ubuntu).
 
 ---
 
 ## Usage
 
-```bash
+```
 # full run — all modules
-python passive_recon.py -d tesla.com
+python wraith.py -d tesla.com
 
 # handles messy input — strips scheme, www, paths automatically
-python passive_recon.py -d https://www.tesla.com/whatever
+python wraith.py -d https://www.tesla.com/whatever
 
 # specific modules only
-python passive_recon.py -d tesla.com --modules crt dns wayback
+python wraith.py -d tesla.com --modules crt dns wayback
 
 # save full JSON report
-python passive_recon.py -d tesla.com --output tesla_report.json
+python wraith.py -d tesla.com --output tesla_report.json
 
 # just certs + DNS — fastest meaningful run
-python passive_recon.py -d tesla.com --modules crt dns
+python wraith.py -d tesla.com --modules crt dns
 ```
 
 ### Available Modules
@@ -103,7 +94,7 @@ python passive_recon.py -d tesla.com --modules crt dns
 
 WRAITH produces a rich terminal output plus an optional JSON report. The JSON includes:
 
-```json
+```
 {
   "meta": {
     "target": "tesla.com",
